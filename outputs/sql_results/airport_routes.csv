@@ -1,0 +1,26 @@
+pickup_zone,dropoff_zone,trips,avg_total_amount
+JFK Airport,Times Sq/Theatre District,5691,94.13
+JFK Airport,Outside of NYC,5663,117.79
+LaGuardia Airport,Times Sq/Theatre District,5327,75.92
+Times Sq/Theatre District,LaGuardia Airport,3486,74.94
+LaGuardia Airport,Midtown Center,3208,73.66
+JFK Airport,Clinton East,3154,93.47
+JFK Airport,Midtown South,2972,95.7
+Times Sq/Theatre District,JFK Airport,2619,92.3
+Midtown Center,LaGuardia Airport,2548,72.67
+LaGuardia Airport,Midtown East,2537,69.13
+JFK Airport,JFK Airport,2403,30.18
+JFK Airport,Midtown Center,2394,95.84
+JFK Airport,Midtown North,2364,94.19
+LaGuardia Airport,Midtown South,2361,69.26
+JFK Airport,Murray Hill,2337,95.2
+JFK Airport,East Chelsea,2256,95.71
+LaGuardia Airport,Midtown North,2224,75.64
+JFK Airport,LaGuardia Airport,2151,60.5
+LaGuardia Airport,Upper East Side North,2053,63.06
+JFK Airport,Midtown East,2030,95.27
+LaGuardia Airport,Murray Hill,2013,66.01
+JFK Airport,Baisley Park,1949,25.07
+LaGuardia Airport,Clinton East,1911,75.95
+JFK Airport,South Ozone Park,1900,26.92
+JFK Airport,Upper East Side North,1806,96.28

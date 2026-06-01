@@ -1,0 +1,9 @@
+pickup_borough,avg_tip_rate,avg_tip_amount,trips
+Manhattan,0.2175,2.94,2429978
+Unknown,0.2023,3.38,8927
+Queens,0.1641,8.65,248422
+Staten Island,0.1641,13.89,13
+EWR,0.1192,10.8,15
+,0.0995,8.24,295
+Brooklyn,0.0639,1.41,16386
+Bronx,0.0058,0.17,4880
