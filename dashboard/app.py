@@ -63,16 +63,16 @@ with tab_demand:
     day_hour = filtered.groupby(["pickup_day_name", "pickup_hour"], as_index=False).agg(trips=("VendorID", "count"))
     c1, c2 = st.columns(2)
     with c1:
-        st.plotly_chart(px.line(hourly, x="pickup_hour", y="trips", markers=True, title="Trips by Hour"), use_container_width=True)
+        st.plotly_chart(px.line(hourly, x="pickup_hour", y="trips", markers=True, title="Trips by Hour"), width="stretch")
     with c2:
-        st.plotly_chart(px.bar(hourly, x="pickup_hour", y="revenue", title="Revenue by Hour"), use_container_width=True)
-    st.plotly_chart(px.density_heatmap(day_hour, x="pickup_hour", y="pickup_day_name", z="trips", title="Demand Heatmap by Day and Hour"), use_container_width=True)
+        st.plotly_chart(px.bar(hourly, x="pickup_hour", y="revenue", title="Revenue by Hour"), width="stretch")
+    st.plotly_chart(px.density_heatmap(day_hour, x="pickup_hour", y="pickup_day_name", z="trips", title="Demand Heatmap by Day and Hour"), width="stretch")
 
 with tab_zones:
     zones = filtered.groupby(["pickup_borough", "pickup_zone"], as_index=False).agg(trips=("VendorID", "count"), revenue=("total_amount", "sum")).sort_values("trips", ascending=False).head(top_n)
     routes = filtered.groupby(["pickup_zone", "dropoff_zone"], as_index=False).agg(trips=("VendorID", "count"), revenue=("total_amount", "sum")).sort_values("trips", ascending=False).head(top_n)
-    st.plotly_chart(px.bar(zones, x="trips", y="pickup_zone", color="pickup_borough", orientation="h", title="Top Pickup Zones"), use_container_width=True)
-    st.dataframe(routes, use_container_width=True, hide_index=True)
+    st.plotly_chart(px.bar(zones, x="trips", y="pickup_zone", color="pickup_borough", orientation="h", title="Top Pickup Zones"), width="stretch")
+    st.dataframe(routes, width="stretch", hide_index=True)
 
 with tab_revenue:
     borough = filtered.groupby("pickup_borough", as_index=False).agg(
@@ -81,8 +81,8 @@ with tab_revenue:
         avg_tip_rate=("tip_rate", "mean"),
         avg_fare=("fare_amount", "mean"),
     )
-    st.plotly_chart(px.scatter(borough, x="trips", y="revenue", size="avg_fare", color="avg_tip_rate", hover_name="pickup_borough", title="Borough Revenue, Demand, Fare, and Tip Rate"), use_container_width=True)
-    st.plotly_chart(px.box(filtered.sample(min(len(filtered), 20000), random_state=7), x="pickup_borough", y="total_amount", title="Trip Total Distribution by Borough"), use_container_width=True)
+    st.plotly_chart(px.scatter(borough, x="trips", y="revenue", size="avg_fare", color="avg_tip_rate", hover_name="pickup_borough", title="Borough Revenue, Demand, Fare, and Tip Rate"), width="stretch")
+    st.plotly_chart(px.box(filtered.sample(min(len(filtered), 20000), random_state=7), x="pickup_borough", y="total_amount", title="Trip Total Distribution by Borough"), width="stretch")
 
 with tab_sql:
     sql_dir = Path("outputs/sql_results")
@@ -91,5 +91,5 @@ with tab_sql:
         st.warning("Run `python src/sql_analysis.py` first.")
     for file in files:
         st.subheader(file.stem.replace("_", " ").title())
-        st.dataframe(pd.read_csv(file), use_container_width=True, hide_index=True)
+        st.dataframe(pd.read_csv(file), width="stretch", hide_index=True)
 
